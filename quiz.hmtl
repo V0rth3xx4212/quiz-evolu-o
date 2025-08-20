@@ -1,0 +1,109 @@
+<!DOCTYPE html>  <html lang="pt-br">  
+<head>  
+<meta charset="UTF-8">  
+<title> Evolução em Foco</title>  
+<style>  
+  body { font-family: Arial, sans-serif; padding: 20px; background: #f0f8ff; }  
+  h1 { color: #2c3e50; }  
+  .question { margin-bottom: 20px; padding: 15px; background: #fff; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }  
+  button { margin: 5px; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; transition: all 0.3s; }  
+  button:hover { transform: scale(1.05); }  
+  .feedback { font-weight: bold; margin-top: 10px; font-size: 16px; opacity: 0; transition: opacity 0.5s; }  
+  #resultado { font-size: 20px; font-weight: bold; margin-top: 25px; text-align: center; }  
+  .correct { color: green; }  
+  .wrong { color: red; }  
+</style>  
+</head>  
+<body>  
+<h1>Quiz sobre Evolução</h1>  <div id="quiz"></div>  
+<div id="resultado"></div>  <script>  
+const perguntas = [  
+  {pergunta: "Quem propôs a teoria da evolução por seleção natural?", respostas: ["Lamarck", "Darwin", "Einstein", "Newton"], correta: 1},  
+  {pergunta: "Segundo Lamarck, como os seres vivos evoluem?", respostas: ["Mutação aleatória", "Uso e desuso de órgãos", "Seleção natural", "Adaptação genética"], correta: 1},  
+  {pergunta: "Qual animal é exemplo clássico usado por Darwin no estudo da evolução?", respostas: ["Pinguim", "Tartaruga gigante", "Papagaio", "Galápagos"], correta: 3},  
+  {pergunta: "O que Lamarck acreditava que podia ser herdado?", respostas: ["Caracteres adquiridos", "Caracteres genéticos aleatórios", "Memória ambiental", "Nenhuma"], correta: 0},  
+  {pergunta: "O que é seleção natural?", respostas: ["Organismos mais adaptados sobrevivem", "Todos evoluem da mesma forma", "Mudança aleatória de cores", "Apenas plantas evoluem"], correta: 0},  
+  {pergunta: "Darwin estudou principalmente quais espécies?", respostas: ["Peixes", "Aves e tartarugas", "Insetos", "Répteis do deserto"], correta: 1},  
+  {pergunta: "Segundo Darwin, o que causa a diversidade das espécies?", respostas: ["Seleção natural e adaptação", "Acidentes naturais", "Transformação de espécies por vontade", "Nada causa diversidade"], correta: 0},  
+  {pergunta: "Qual é um exemplo de evolução observada atualmente?", respostas: ["Resistência a antibióticos", "Formação de pirâmides", "Movimento tectônico", "Estrelas cadentes"], correta: 0},  
+  {pergunta: "O que é 'adaptação' em biologia?", respostas: ["Mudança para sobreviver melhor", "Escolha consciente", "Ficar mais forte", "Aprender coisas novas"], correta: 0},  
+  {pergunta: "Por que o estudo da evolução é importante?", respostas: ["Entender a diversidade da vida", "Criar novas espécies rapidamente", "Controlar o clima", "Nada é importante"], correta: 0}  
+];  
+  
+let pontos = 0;  
+  
+function mostrarPerguntas() {  
+  const quizDiv = document.getElementById("quiz");  
+  quizDiv.innerHTML = "";  
+  perguntas.forEach((q, i) => {  
+    const div = document.createElement("div");  
+    div.className = "question";  
+    div.innerHTML = `<strong>${i+1}. ${q.pergunta}</strong><br>`;  
+    q.respostas.forEach((resp, idx) => {  
+      const btn = document.createElement("button");  
+      btn.innerText = resp;  
+      btn.style.background = ["#3498db","#e67e22","#9b59b6","#1abc9c"][idx % 4];  
+      btn.style.color = "#fff";  
+      btn.onclick = () => verificarResposta(i, idx, btn);  
+      div.appendChild(btn);  
+    });  
+    const feedback = document.createElement("div");  
+    feedback.className = "feedback";  
+    div.appendChild(feedback);  
+    quizDiv.appendChild(div);  
+  });  
+}  
+  
+function verificarResposta(perguntaIndex, respostaIndex, botao) {  
+  const feedback = botao.parentNode.querySelector(".feedback");  
+  if (respostaIndex === perguntas[perguntaIndex].correta) {  
+    feedback.innerText = "Certo!";  
+    feedback.className = "feedback correct";  
+    pontos++;  
+  } else {  
+    feedback.innerText = "Errado!";  
+    feedback.className = "feedback wrong";  
+  }  
+  feedback.style.opacity = 1;  
+  
+  const botoes = botao.parentNode.querySelectorAll("button");  
+  botoes.forEach(b => b.disabled = true);  
+  
+  if (document.querySelectorAll("button:enabled").length === 0) {  
+    mostrarResultado();  
+  }  
+}  
+  
+function mostrarResultado() {  
+  const resultado = document.getElementById("resultado");  
+  let comentario = "";  
+  switch(pontos) {  
+    case 0: comentario = "Você precisa estudar mais!";  
+      break;  
+    case 1: comentario = "1/10 – Continue tentando!";  
+      break;  
+    case 2: comentario = "2/10 – Força, dá pra melhorar!";  
+      break;  
+    case 3: comentario = "3/10 – Mais atenção nas perguntas!";  
+      break;  
+    case 4: comentario = "4/10 – Quase na média!";  
+      break;  
+    case 5: comentario = "5/10 – Você está na média!";  
+      break;  
+    case 6: comentario = "6/10 – Acima da média!";  
+      break;  
+    case 7: comentario = "7/10 – Muito bem!";  
+      break;  
+    case 8: comentario = "8/10 – Excelente!";  
+      break;  
+    case 9: comentario = "9/10 – Quase perfeito!";  
+      break;  
+    case 10: comentario = "10/10 – Perfeito! Parabéns!";  
+      break;  
+  }  
+  resultado.innerText = `${pontos}/10 – ${comentario}`;  
+}  
+  
+mostrarPerguntas();  
+</script>  </body>  
+</html>
